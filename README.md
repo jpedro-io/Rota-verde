@@ -43,7 +43,7 @@ Métodos do relatório presentes com o mesmo nome e comportamento:
 java -jar target/rotaverde-1.0.0.jar
 ```
 
-Sem nenhuma configuração, o app sobe com **armazenamento local em arquivos JSON** (`~/.rotaverde/data/`) já preenchido com dados de demonstração. Funciona offline, inclusive na apresentação. Os dados persistem entre execuções.
+Sem nenhuma configuração, o app sobe com **armazenamento local em arquivos JSON** (`rotaverde-data/data/` dentro da pasta do projeto) já preenchido com dados de demonstração. Funciona offline, inclusive na apresentação. Os dados persistem entre execuções.
 
 ### 2.2 Do código (VS Code)
 
@@ -102,16 +102,11 @@ rotaverse/
 ├── mvnw / mvnw.cmd                  Maven Wrapper (baixa o Maven sozinho)
 ├── compilar.bat / compilar.sh       compilação sem Maven (javac)
 ├── gerar-jar.bat                    gera o .jar pelo Maven Wrapper (acha o JAVA_HOME sozinho)
-├── GUIA-VSCODE.md                   guia do VS Code + Maven do zero
-├── GUIA-DEPLOY.md                   JAR, .exe, GitHub, erros
-├── README.md          → visão geral, estruturas de dados e roteiro de apresentação
-├── CREDITOS.md     → integrantes e origem de cada parte
-├── COMO-ABRIR.md / LEIA-ME.txt      resumo rápido
-├── dist/
-│   ├── rotaverde-1.0.0.jar          JAR executável (Windows/Linux/macOS)
-│   ├── rodar.bat / rodar.sh         atalhos para rodar
-│   └── telas/                       capturas das 18 telas do app
-├── preview/                         capturas geradas pelo utilitário de desenvolvimento
+├── .gitignore                       ignora target/, configs de IDE, etc.
+├── README.md                        visão geral, estruturas de dados e roteiro de apresentação
+├── rotaverde-data/                  dados locais JSON (criado em tempo de execução, não versionado)
+├── out/                             saída de compilação manual (não versionado)
+├── target/                          build do Maven (não versionado)
 └── src/main/
     ├── java/br/edu/ifba/rotaverse/
     │   ├── App.java                 janela, navegação, sessão
@@ -153,55 +148,6 @@ Resultado esperado: `=== Todos os fluxos passaram ===` — validado com armazena
 ---
 
 ## 8. Observações de escopo
-
-- Pagamento, multa por atraso e app exclusivo do motorista ficam fora do recorte C.2, como no relatório — aparecem apenas como trabalho futuro.
-- O valor exibido nas telas de reserva é **estimativa** (diárias × tarifa + proteção básica). O valor definitivo é o **do contrato**, calculado na devolução.
-- A senha é comparada em texto puro nesta versão acadêmica. Para produção, use hash (BCrypt).
-
----
-
-## 9. Cadastro de novos usuários (atendente)
-
-O sistema já possui um método de cadastro de clientes implementado no serviço, que pode ser estendido para os perfis ATENDENTE e GESTÃO.
-
-### Como cadastrar um cliente (via código):
-
-```java
-servico.cadastrarCliente("Nome Completo", "123.456.789-00", "(77) 99999-8888", "nome@email.com")
-```
-
-Isso criará um novo usuário com:
-- Perfil: **CLIENTE**
-- Senha padrão: **123456**
-- ID da locadora: 1 (padrão)
-
-### Campos obrigatórios:
-- **nome** - nome completo do usuário
-- **documento** - CPF (deve ser único no banco de dados)
-- **telefone** - número de contato
-- **email** - email (deve ser único no banco de dados)
-
-### No banco de dados:
-As tabelas têm constraints UNIQUE nos campos `documento` e `email`, então não é possível cadastrar dois usuários com o mesmo CPF ou email.
-
-### Para perfis ATENDENTE ou GESTÃO:
-
-O mesmo método `cadastrarCliente` no `LocadoraService` atualmente fixa o perfil como 'CLIENTE'. Para criar usuários dos outros perfis, seria necessário estender o método ou criar um novo método que aceite o parâmetro `Perfil perfil` e ajuste o SQL correspondente no `UsuarioDAO`.
-
-### Observação importante:
-O cadastro de usuários **não possui uma tela dedicada no painel do Atendente** via interface gráfica. O método pode ser chamado diretamente pelo código se necessário. Os 5 clientes exemplo já vêm pré-carregados no `seed.sql` (Marina Duarte, Carlos Menezes, Rita Souza, Ana Peixoto, João Pedrosa), mais o atendente e a gestão exemplo também já estão no seed.
-
----
-
-## 10. Convenção dos comentários no código
-
-- `/** Título curto */` logo acima de cada classe ou enum, indicando o que o arquivo é.
-- `// Título de seção` dividindo os blocos internos (uma linha, sem parágrafo).
-- Nada de bloco explicativo longo: a leitura do código é direta.
-
----
-
-## 11. Observações de escopo
 
 - Pagamento, multa por atraso e app exclusivo do motorista ficam fora do recorte C.2, como no relatório — aparecem apenas como trabalho futuro.
 - O valor exibido nas telas de reserva é **estimativa** (diárias × tarifa + proteção básica). O valor definitivo é o **do contrato**, calculado na devolução.
