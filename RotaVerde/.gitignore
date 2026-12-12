@@ -1,0 +1,23 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+bin/
+out/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Capturas de desenvolvimento
+preview/
+
+# Compilação sem Maven (compilar.bat / compilar.sh)
+out/
+fontes.txt
